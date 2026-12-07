@@ -1,3 +1,9 @@
-build/
-node_modules/
+.settings/
 package-lock.json
+node_modules/
+build/
+.project
+.buildpath
+dist/
+Thumbs.db
+Thumbs.db:encryptable

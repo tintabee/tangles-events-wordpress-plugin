@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if (!class_exists(Parsedown::class)) {
     include_once( plugin_dir_path( __FILE__ ) . 'third-party/parsedown/Parsedown.php');
 }
@@ -85,4 +89,24 @@ if (!class_exists(Parsedown::class)) {
 	    $parsedown = new Parsedown();
 	    return force_balance_tags(html_entity_decode(wp_trim_words(htmlentities(wpautop($parsedown->text(esc_attr($content)))))));
 	}
-?>
+
+	// The whole description as HTML. Safe mode stops Parsedown passing raw HTML through.
+	function tangles_events_markdown_full($content) {
+	    $parsedown = new Parsedown();
+	    $parsedown->setSafeMode(true);
+	    return wp_kses_post($parsedown->text((string) $content));
+	}
+
+	// "6 December 2026 10:00 - 16:00", or both dates in full when the event spans days. Site timezone and formats.
+	function tangles_events_date_range($start, $end) {
+	    $date_format = get_option('date_format');
+	    $time_format = get_option('time_format');
+	    $start_date = wp_date($date_format, $start->getTimestamp());
+	    $end_date = wp_date($date_format, $end->getTimestamp());
+	    $start_time = wp_date($time_format, $start->getTimestamp());
+	    $end_time = wp_date($time_format, $end->getTimestamp());
+	    if ($start_date === $end_date) {
+	        return $start_date . ' ' . $start_time . ' – ' . $end_time;
+	    }
+	    return $start_date . ' ' . $start_time . ' – ' . $end_date . ' ' . $end_time;
+	}

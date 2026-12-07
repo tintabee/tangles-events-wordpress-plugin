@@ -1,7 +1,7 @@
 {
 	"name": "tangles-events",
-	"version": "1.0.0",
-	"description": "The Tangles Events plugin fetches public event infomration from a Tangle Events community and renders as a calendar widget or block",
+	"version": "1.1.0",
+	"description": "The Tangles Events plugin fetches public event information from a Tangle Events community and renders as a calendar widget or block",
 	"author": "Tintabee Ltd",
 	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
@@ -15,6 +15,17 @@
 		"start": "wp-scripts start"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^22.1.0"
+		"@wordpress/scripts": "^37.3.0"
+	},
+	"files": [
+		"build",
+		"includes",
+		"public",
+		"tangles-events.php",
+		"readme.txt",
+		"license.txt"
+	],
+	"engines": {
+		"node": ">=22.22.2"
 	}
 }

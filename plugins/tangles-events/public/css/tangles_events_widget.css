@@ -126,3 +126,33 @@
 	color: red;
 }
 }
+.tangles_event_detail {
+    max-width: 100%;
+}
+.tangles_event_back {
+    margin-bottom: 1rem;
+}
+.tangles_event_featured {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+.tangles_event_header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.tangles_event_header .btn-logo-sm {
+    display: inline-block;
+    flex: none;
+}
+.tangles_event_title {
+    margin: 0;
+}
+.tangles_event_description {
+    margin-top: 1rem;
+}

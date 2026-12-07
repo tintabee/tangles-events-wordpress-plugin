@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
     function tangles_events_parse_events($event_page) {
         if ($event_page != null && $event_page->results) {            
             $event_list = array();
@@ -58,4 +62,3 @@
 	    $start_date = new DateTime(esc_attr($event->start_date));
 	    return $start_date->modify('first day of this month')->format("Ymd");
 	}
-?>
